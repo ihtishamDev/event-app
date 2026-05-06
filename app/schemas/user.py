@@ -11,6 +11,15 @@ class UserLogin(BaseModel):
     email: EmailStr
     password: str
 
+class GoogleLogin(BaseModel):
+    token: str  # Google OAuth token from frontend
+
+class FacebookLogin(BaseModel):
+    token: str  # Facebook OAuth token from frontend
+
+class TwitterLogin(BaseModel):
+    token: str  # Twitter OAuth token from frontend
+
 class UserOut(BaseModel):
     id: int
     full_name: str
