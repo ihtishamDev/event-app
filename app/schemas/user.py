@@ -33,3 +33,17 @@ class UserOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+# ✅ Forgot Password schemas
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr                    # Step 1: user sends email
+
+class VerifyOTPRequest(BaseModel):
+    email: EmailStr                    # Step 2: user sends email + OTP
+    otp: str
+
+class ResetPasswordRequest(BaseModel):
+    email: EmailStr                    # Step 3: user sends new password
+    otp: str                           # OTP re-confirmed for security
+    new_password: str
+    confirm_password: str
